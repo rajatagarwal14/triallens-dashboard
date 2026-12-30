@@ -129,7 +129,7 @@ export function CompetitionPage() {
           <div className="flex items-center gap-2">
             <CoverageBadge coverage={data.coverage} params={params} />
             <span className="text-[10px] text-iq-muted">
-              {data.readoutCount.toLocaleString()} trials with a completion date{(from || to) ? ' in window' : ''}
+              {data.readoutCount.toLocaleString()} {(from || to) ? 'trials completing in window' : 'upcoming completions'}
             </span>
           </div>
         )}
