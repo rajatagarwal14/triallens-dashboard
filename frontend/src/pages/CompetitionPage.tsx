@@ -193,7 +193,9 @@ export function CompetitionPage() {
               <p className="section-title mb-0">Sponsor Leaderboard</p>
             </div>
             <p className="text-[10px] text-iq-muted mb-3">
-              Sponsors ranked by number of trials running in this indication + window.
+              {(from || to)
+                ? 'Sponsors ranked by trials completing in the selected window.'
+                : 'Sponsors ranked by all their trials in this indication.'}
             </p>
             {isLoading ? <SkeletonChart height={260} /> : (data?.leaderboard.length ?? 0) === 0 ? (
               <p className="text-xs text-iq-muted py-8 text-center">No sponsors for this indication + window.</p>

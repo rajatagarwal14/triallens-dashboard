@@ -182,3 +182,17 @@ def test_competition_window_is_a_view_not_a_second_dataset(api):
     assert [r["nctId"] for r in past["readouts"]] == ["NCT00000093"]
     from services import datasets
     assert len(datasets.manager._mem) == 1                    # one dataset served both windows
+
+
+def test_sponsor_ranking_follows_the_selected_window(api):
+    studies = [
+        make_study("NCT00000101", sponsor={"name": "Soon Co", "class": "INDUSTRY"},
+                   primaryCompletionDate=f"{TODAY.year + 1}-03"),
+        make_study("NCT00000102", sponsor={"name": "Past Co", "class": "INDUSTRY"}, status="COMPLETED",
+                   primaryCompletionDate="2010-05", primaryCompletionType="ACTUAL"),
+    ]
+    c = api(studies)
+    q = f"/api/competition/?condition=x&completionFrom={TODAY.isoformat()}&completionTo={TODAY.year + 2}-12-31"
+    assert [s["sponsor"] for s in c.get(q).json()["leaderboard"]] == ["Soon Co"]
+    everyone = c.get("/api/competition/?condition=x").json()["leaderboard"]
+    assert {s["sponsor"] for s in everyone} == {"Soon Co", "Past Co"}

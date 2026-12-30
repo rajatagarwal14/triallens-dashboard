@@ -76,7 +76,8 @@ def _compute(studies: list, granularity: str, frm: Optional[str], to: Optional[s
 
     # ── Sponsor leaderboard ──────────────────────────────────────────────
     sponsors: dict = {}
-    for s in studies:
+    # Same window as the timeline and readouts, so the whole page describes one set of trials.
+    for s in in_window:
         name = (s.get("sponsor") or {}).get("name") or "Unknown"
         cls = (s.get("sponsor") or {}).get("class") or "OTHER"
         e = sponsors.setdefault(name, {
