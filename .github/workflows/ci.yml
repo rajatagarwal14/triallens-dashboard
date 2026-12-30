@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-24.04, windows-latest]   # pinned: Python 3.9 is not published for Ubuntu 26.04
         python: ["3.9", "3.12"]
     runs-on: ${{ matrix.os }}
     steps:
